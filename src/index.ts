@@ -3,3 +3,4 @@ export * as lib from './lib';
 export * as tag from './tag';
 export * as ser from './sched/ser';
 export * as bt from './bt';
+export * as pathfinding from './pathfinding';

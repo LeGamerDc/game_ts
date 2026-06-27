@@ -10,6 +10,7 @@ selected Go game libraries（`github.com/legamerdc/game`）的 TypeScript 移植
 | `src/tag` | `tag/` | 层级标签系统：`DB`、`Query`/`Expr`、`Tag` |
 | `src/sched/ser` | `sched/ser/` | 单线程 tick 调度器：`Scheduler`、`Ctx`、`Unit` |
 | `src/bt` | `bt/` | 行为树：`Node`、`Root`、装饰器/分支节点、`Blackboard` |
+| `src/pathfinding/hex` | `pathfinding/groute/hex` | hex grid JPS 寻路：`WorkSpace`、`LocalHexMap`、坐标/距离工具 |
 
 ## 开发
 

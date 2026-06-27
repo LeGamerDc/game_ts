@@ -253,6 +253,15 @@ Go 结构体是值类型（赋值/传参拷贝）；TS 对象是引用。
     语义等价；若你的 unit 曾区分 `nil` 与空 slice，这是有意差异（TS 永远是空数组）。
   - think 返回值是**权威**的：覆盖该 unit 唯一的堆条目（可提前也可推后）；而外部 `schedule` 是**最小合并**
     （只提前不推后）。二者区别有测试钉住。
+- **`pathfinding/hex`** 🔶⚠️：
+  - Go 的 `Solve(sx, sy, ex, ey) ([]PathGrid, bool)` → TS 的 `solve(sx, sy, ex, ey): PathGrid[] | undefined`，
+    沿用 §5：找不到路径返回 `undefined`。
+  - Go 的 `grid.Local` 是 16x16 block 存储并作为 `*grid.Local` 直接绑定；TS 版把求解器依赖收窄为
+    `HexWalkableMap.available(x, y): boolean`，并提供 `LocalHexMap` 作为默认/测试地图实现。游戏侧可以直接
+    用自己的地图适配这个接口，无需复制 block 存储。
+  - Go 版没有显式检查起点可通行；TS 版在 `solve` 开始时检查起点和终点，任一不可通行即返回
+    `undefined`。终点不可通行与 Go 实际效果一致；起点不可通行是有意收紧，避免从 blocked cell 出发的
+    路径语义不清。
 
 ---
 
