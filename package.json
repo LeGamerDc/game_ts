@@ -1,0 +1,17 @@
+{
+  "name": "game-ts",
+  "version": "0.1.0",
+  "description": "TypeScript port of selected Go game libraries (lib, tag, sched/ser, bt) for use in Cocos games.",
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
