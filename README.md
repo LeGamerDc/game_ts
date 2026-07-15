@@ -12,6 +12,12 @@ selected Go game libraries（`github.com/legamerdc/game`）的 TypeScript 移植
 | `src/bt` | `bt/` | 行为树：`Node`、`Root`、装饰器/分支节点、`Blackboard` |
 | `src/pathfinding/hex` | `pathfinding/groute/hex` | hex grid JPS 寻路：`WorkSpace`、`LocalHexMap`、坐标/距离工具 |
 
+## 游戏模拟
+
+`src/game` 是面向 Cocos Creator 的游戏模拟入口骨架：Cocos 传入六边形地图、配置、初始单位和
+`GameNtf` 表现通知接收器，并持续调用 `game.tick(now)` 驱动模拟。基础架构与尚待确认的规则见
+[`docs/game-design.md`](docs/game-design.md)。
+
 ## 开发
 
 ```bash
